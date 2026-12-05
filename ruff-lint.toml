@@ -1,0 +1,6 @@
+# Log-only anti-slop lint (FBP1 step 3c). Run lint_log.py; it never fails a check.
+[lint]
+select = ["E", "F", "B", "SIM", "C901"]
+
+[lint.mccabe]
+max-complexity = 10
