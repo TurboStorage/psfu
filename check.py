@@ -25,7 +25,9 @@ FIXTURE_ONLY = [
 
 def main() -> int:
     cmd = [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", "-q", *FIXTURE_ONLY]
-    return subprocess.call(cmd, cwd=ROOT)
+    rc = subprocess.call(cmd, cwd=ROOT)
+    subprocess.call([sys.executable, "lint_log.py"], cwd=ROOT)
+    return rc
 
 
 if __name__ == "__main__":
